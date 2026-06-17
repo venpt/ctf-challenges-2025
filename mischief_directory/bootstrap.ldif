@@ -1,0 +1,24 @@
+# Create organizational unit for users
+dn: ou=users,dc=ctf,dc=local
+objectClass: organizationalUnit
+ou: users
+
+# Create the adm1ntrex24r user
+dn: uid=adm1ntrex24r,ou=users,dc=ctf,dc=local
+objectClass: inetOrgPerson
+objectClass: top
+cn: O24{Y0u_3G0t_Ma1l}
+sn: wrong attribute
+postOfficeBox: O24{BL1ND1NG_LD4P}
+uid: adm1ntrex24r
+userPassword: Christmaqqq6sN88oNoNo
+
+# Create the test Grinch user
+dn: uid=grinch,ou=users,dc=ctf,dc=local
+objectClass: inetOrgPerson
+objectClass: top
+cn: wrong attribute
+sn: wrong attribute
+postOfficeBox: O24{BL1ND1NG_LD4P}
+uid: grinch
+userPassword: ChristmaqqqsN22oNoNo

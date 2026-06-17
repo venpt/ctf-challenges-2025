@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CTF Challenge</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Mischief Dashboard</h1>
+        <a href="/logout">Logout</a>
+    </div>
+    
+    <div class="container">
+        <div class="welcome-card">
+            <div class="mischief-message">
+                <h2>The Mischief User Dashboard</h2>
+                <p>To access the employee database, use the secret passcode as you search.</p>
+            </div>
+            <form class="search-form" method="POST" action="/dashboard">
+                <label for="employee_name">Employee Name:</label>
+                <input type="text" id="employee_name" name="employee_name" value="<%= lastSearch || '' %>" placeholder="name..." required>
+                <label for="secret_passcode">Secret Passcode:</label>
+                <input type="password" id="secret_passcode" name="secret_passcode" placeholder="code..." required>
+                
+                <button type="submit">Search Directory</button>
+            </form>
+            <% if (error) { %>
+            <!-- Please avoid setting the passcode to usernames in the future...-->
+            <div class="error-box">
+                <%= error %>
+            </div>
+            <% } %>
+            <% if (results && results.length > 0) { %>
+            <h3 style="margin-top: 30px;"> Search Results</h3>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>UID</th>
+                        <th>Common Name (CN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% results.forEach(function(employee) { %>
+                    <tr>
+                        <td><%= employee.uid %></td>
+                        <td><%= employee.cn %></td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

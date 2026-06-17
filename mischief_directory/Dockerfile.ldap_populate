@@ -1,0 +1,8 @@
+# Dockerfile.ldap_populate
+
+# Start from the base image defined in docker-compose
+FROM osixia/openldap:1.5.0
+
+# Copy the initialization file directly into the image
+# It will be located at /tmp/bootstrap.ldif inside the container
+COPY bootstrap.ldif /tmp/bootstrap.ldif
